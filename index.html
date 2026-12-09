@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Константин Щербинин — Интерактивное резюме и портфолио</title>
+<meta name="description" content="Константин Щербинин — маркетинг, AI-видео, микро-продукты и стартап-опыт. Студент НГУ.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Константин Щербинин — Резюме и портфолио">
+<meta property="og:description" content="AI-видео, Telegram-бот, Dune 30K+ просмотров и стартап-опыт. Open to work · Студент НГУ.">
+<meta property="og:image" content="assets/photo.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3DFF'/%3E%3Crect x='7' y='19' width='6' height='6' fill='%23fff'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23fff'/%3E%3Crect x='19' y='7' width='6' height='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F7F7F8;
+    --surface-hover: #F0F0F3;
+    --ink: #0A0A0A;
+    --ink-2: #52525B;
+    --ink-3: #A1A1AA;
+    --line: #E4E4E7;
+    --line-dark: #0A0A0A;
+    --cobalt: #1F3DFF;
+    --cobalt-soft: rgba(31, 61, 255, 0.08);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: #fff; }
+
+  /* ===== FOLLOW.ART-STYLE COBALT HAND-DRAWN DOODLE PRELOADER ===== */
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--cobalt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform, opacity;
+    transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
+  }
+  .preloader.done {
+    transform: translateY(-102%);
+    pointer-events: none;
+  }
+  .doodle-stage {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .doodle-icon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(0.86) rotate(-5deg);
+    transition: opacity 0.16s ease, transform 0.22s var(--ease);
+  }
+  .doodle-icon.active {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  .doodle-icon.out {
+    opacity: 0;
+    transform: scale(1.08) rotate(5deg);
+  }
+
+  /* ===== LIQUID INK-MORPH & BLUR REVEAL ===== */
+  .ink-line {
+    display: block;
+    will-change: filter, opacity, transform;
+    opacity: 0;
+  }
+  .blur-in {
+    opacity: 0;
+    filter: blur(9px);
+    transform: translateY(10px);
+    transition: opacity 0.78s var(--ease), filter 0.88s var(--ease), transform 0.82s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .blur-in.is-visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+
+  /* ===== TOP PILL NAV (scrolls naturally with hero — zero overlap over content!) ===== */
+  .topbar {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    pointer-events: none;
+  }
+  .topbar-right {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .pill-group {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid var(--line-dark);
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--line-dark);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  /* Avatar-only circular button (removed letters КЩ) */
+  .pill-brand {
+    padding: 4px;
+    text-decoration: none;
+  }
+  .pill-brand:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--line-dark); }
+  .pill-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pill-nav { padding: 5px 8px; gap: 2px; }
+  .pill-nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .pill-nav a:hover { background: var(--surface); }
+
+  .pill-contact { padding: 4px 5px 4px 14px; gap: 10px; }
+  .pill-handle {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .pill-handle:hover { color: var(--cobalt); }
+  .pill-cta {
+    background: var(--cobalt);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+  .pill-cta:hover { background: #1430E0; }
+
+  /* ===== SWISS EDITORIAL CONTAINER ===== */
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 86vh;
+    padding: 108px 0 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-swiss-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 0;
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-left-col {
+    padding-right: 28px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .portrait-box { position: relative; width: 168px; }
+  .portrait-img {
+    width: 168px;
+    height: 168px;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+    border: 1px solid var(--line);
+    filter: contrast(1.03);
+    transition: transform 0.5s var(--ease);
+  }
+  .portrait-img:hover { transform: scale(1.02); }
+  .handwritten-note {
+    font-family: 'Caveat', cursive;
+    color: var(--cobalt);
+    font-size: 20px;
+    line-height: 1.05;
+    font-weight: 600;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .micro-meta {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .micro-meta strong { color: var(--ink); font-weight: 600; display: block; }
+  .live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16A34A;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .hero-right-col {
+    padding-left: 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .display-name {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(46px, 6.4vw, 76px);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.048em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+
+  .display-statement {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(24px, 3.2vw, 38px);
+    font-weight: 500;
+    line-height: 1.0;
+    letter-spacing: -0.038em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .display-statement .muted { color: var(--ink-3); }
+
+  .hero-bio {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    max-width: 480px;
+    line-height: 1.52;
+    margin-bottom: 24px;
+  }
+  .hero-bio strong { color: var(--ink); font-weight: 600; }
+
+  .role-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 22px;
+    width: fit-content;
+  }
+  .role-tab {
+    border: none;
+    background: transparent;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s var(--ease);
+  }
+  .role-tab.active { background: var(--ink); color: #fff; }
+  .role-tab:hover:not(.active) { color: var(--ink); }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    transition: transform 0.18s var(--ease), background 0.18s ease;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-ink:hover { background: var(--cobalt); border-color: var(--cobalt); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid var(--line);
+    transition: border-color 0.18s ease, transform 0.18s var(--ease);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-outline:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+  /* ===== SECTION HEADERS ===== */
+  .section {
+    padding: 92px 0;
+    border-top: 1px solid var(--line);
+  }
+  .section-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .section-label { position: sticky; top: 44px; }
+  .section-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+  }
+  .section-h2 {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 500;
+    line-height: 0.96;
+    letter-spacing: -0.042em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .section-note { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+
+  /* ===== BIG MANIFESTO STRIP ===== */
+  .manifesto {
+    padding: 84px 0;
+    border-top: 1px solid var(--line);
+  }
+  .manifesto-text {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(36px, 5.8vw, 72px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.046em;
+    max-width: 920px;
+  }
+  .manifesto-text .ghost { color: var(--ink-3); }
+  .manifesto-sub {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  /* ===== SWISS TABULAR EXPERIENCE (NOW SECTION 01) ===== */
+  .cv-table { border-top: 1px solid var(--line); }
+  .cv-row {
+    border-bottom: 1px solid var(--line);
+    transition: background 0.18s ease;
+  }
+  .cv-row-head {
+    display: grid;
+    grid-template-columns: 76px 1.15fr 1fr 28px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 20px 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .cv-row:hover { background: var(--surface); }
+  .cv-year { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-3); }
+  .cv-company {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .cv-role { font-size: 14px; color: var(--ink-2); }
+  .cv-highlight {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--cobalt);
+    background: var(--cobalt-soft);
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .cv-plus {
+    font-size: 18px;
+    color: var(--ink-3);
+    text-align: right;
+    transition: transform 0.25s var(--ease), color 0.2s ease;
+  }
+  .cv-row.open .cv-plus { transform: rotate(45deg); color: var(--ink); }
+
+  .cv-body { max-height: 0; overflow: hidden; transition: max-height 0.42s var(--ease); }
+  .cv-body-inner {
+    padding: 0 10px 22px 92px;
+    color: var(--ink-2);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .cv-body-inner ul { padding-left: 18px; margin-bottom: 12px; }
+  .cv-body-inner li { margin-bottom: 5px; }
+  .cv-body-inner strong { color: var(--ink); font-weight: 600; }
+  .inline-link {
+    color: var(--cobalt);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+    font-size: 13.5px;
+  }
+
+  /* ===== AI-VIDEO: ALL 3 EQUAL-SIZE IN ONE HORIZONTAL ROW WITH AUTOPLAY! ===== */
+  .video-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .video-card {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.25s var(--ease);
+  }
+  .video-card:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+  .video-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    background: #0D0D10;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .video-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s var(--ease);
+  }
+  .video-card:hover .video-stage video {
+    transform: scale(1.03);
+  }
+  .sound-pill {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(10, 10, 10, 0.72);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    pointer-events: none;
+    transition: background 0.2s ease;
+  }
+  .video-card:hover .sound-pill {
+    background: var(--cobalt);
+  }
+  .video-caption {
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border-top: 1px solid var(--line);
+  }
+  .video-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+  .v-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+  }
+  .video-caption h3 {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 16.5px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 5px;
+  }
+  .video-caption p {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+
+  /* Lightbox modal for watching any video with full controls + sound */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(10, 10, 10, 0.88);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox-inner {
+    position: relative;
+    max-width: 920px;
+    max-height: 88vh;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .lightbox video {
+    max-width: 100%;
+    max-height: 82vh;
+    border-radius: 14px;
+    background: #000;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -42px;
+    right: 0;
+    background: #fff;
+    color: var(--ink);
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* ===== AUTHENTIC INTERACTIVE TELEGRAM BOT REPLICA (1-to-1 ENTERED STYLE) ===== */
+  .bot-minimal-wrap {
+    max-width: 400px;
+  }
+  .tg-shell {
+    background: linear-gradient(155deg, #5685CC 0%, #6D78B8 48%, #7F70A1 100%);
+    border-radius: 22px;
+    padding: 14px 14px 16px;
+    box-shadow: 0 18px 44px rgba(15, 23, 60, 0.22), inset 0 1px 0 rgba(255,255,255,0.28);
+    border: 1.5px solid rgba(10, 10, 10, 0.14);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  }
+  .tg-pill-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    padding: 5px 16px 5px 6px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    margin-bottom: 14px;
+  }
+  .tg-pill-ava {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #3B5BFF 0%, #091FD4 70%, #04108A 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .tg-pill-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0A0A0A;
+    line-height: 1.15;
+  }
+  .tg-pill-sub {
+    font-size: 11px;
+    color: #71717A;
+    line-height: 1.15;
+  }
+
+  .tg-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    margin-bottom: 6px;
+    animation: tgSwap 0.22s var(--ease);
+  }
+  @keyframes tgSwap {
+    from { opacity: 0.55; transform: translateY(3px) scale(0.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .tg-banner {
+    position: relative;
+    background: #FFFFFF;
+    padding: 16px 16px 14px;
+    min-height: 132px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 1px solid #F1F1F4;
+    overflow: hidden;
+  }
+  .tg-banner-left {
+    position: relative;
+    z-index: 2;
+    max-width: 60%;
+  }
+  .tg-app-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1F3DFF, #0719B8);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(31, 61, 255, 0.3);
+  }
+  .tg-banner-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #0A0A0A;
+    line-height: 1.05;
+    margin-bottom: 5px;
+  }
+  .tg-banner-title span {
+    color: #9CA3AF;
+    font-weight: 500;
+  }
+  .tg-banner-desc {
+    font-size: 10.5px;
+    line-height: 1.32;
+    color: #52525B;
+  }
+  .tg-banner-art {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    width: 48%;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .tg-card-text {
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #0A0A0A;
+    position: relative;
+  }
+  .tg-card-text strong { font-weight: 700; color: #0A0A0A; }
+  .tg-card-text p { margin-bottom: 7px; }
+  .tg-card-text p:last-of-type { margin-bottom: 0; }
+  .tg-time {
+    display: block;
+    text-align: right;
+    font-size: 10.5px;
+    color: #9CA3AF;
+    margin-top: 6px;
+  }
+
+  /* Authentic Telegram inline glass keyboard */
+  .tg-kb {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .tg-kb-row {
+    display: grid;
+    gap: 5px;
+  }
+  .tg-kb-row.cols-1 { grid-template-columns: 1fr; }
+  .tg-kb-row.cols-2 { grid-template-columns: 1fr 1fr; }
+
+  .tg-key {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: rgba(24, 52, 92, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s ease, transform 0.12s ease;
+    text-align: center;
+  }
+  .tg-key:hover { background: rgba(24, 52, 92, 0.62); }
+  .tg-key:active { transform: scale(0.985); }
+  .tg-key.primary {
+    background: #224BFF;
+    box-shadow: 0 4px 12px rgba(34, 75, 255, 0.35);
+  }
+  .tg-key.primary:hover { background: #173CEB; }
+
+  /* ===== STACK & EDUCATION ===== */
+  .skills-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-3); margin-bottom: 12px;
+  }
+  .skill-list { list-style: none; border-top: 1px solid var(--line); }
+  .skill-list li {
+    padding: 9px 0; border-bottom: 1px solid var(--line);
+    font-size: 14px; color: var(--ink);
+    display: flex; justify-content: space-between;
+  }
+  .skill-list li span { color: var(--ink-3); font-size: 12.5px; }
+
+  /* ===== CLOSING MANIFESTO + LIVE CLOCK FOOTER ===== */
+  .closing { padding: 100px 0 48px; border-top: 1px solid var(--line); }
+  .clock-statement {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(32px, 5.4vw, 66px);
+    font-weight: 500;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    margin-bottom: 52px;
+  }
+  .clock-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58em;
+    color: var(--cobalt);
+    vertical-align: middle;
+    letter-spacing: -0.02em;
+    margin: 0 6px;
+  }
+
+  .contact-row {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 28px; flex-wrap: wrap;
+    padding-bottom: 44px; border-bottom: 1px solid var(--line);
+  }
+  .big-contact-link {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(26px, 3.8vw, 46px);
+    font-weight: 500; letter-spacing: -0.035em;
+    color: var(--ink); text-decoration: none;
+    border-bottom: 2px solid var(--ink); padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .big-contact-link:hover { color: var(--cobalt); border-color: var(--cobalt); }
+
+  .pdf-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .pdf-chip {
+    font-size: 13.5px; color: #fff; text-decoration: none;
+    padding: 10px 18px; border-radius: 999px;
+    background: var(--ink); border: 1.5px solid var(--ink);
+    font-weight: 500; transition: all 0.16s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .pdf-chip:hover { background: var(--cobalt); border-color: var(--cobalt); transform: translateY(-1px); }
+
+  .footer-bottom {
+    padding-top: 22px; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-3);
+    flex-wrap: wrap; gap: 10px;
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ink); color: #fff;
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: all 0.25s var(--ease); z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px) {
+    .topbar { padding: 0 14px; top: 14px; grid-template-columns: 1fr; }
+    .pill-nav { display: none; }
+    .hero-swiss-grid, .section-grid, .video-row-3, .skills-cols { grid-template-columns: 1fr; }
+    .hero-left-col {
+      border-right: none; border-bottom: 1px solid var(--line);
+      padding: 0 0 24px 0; flex-direction: row; align-items: center;
+    }
+    .hero-right-col { padding-left: 0; padding-top: 24px; }
+    .section-label { position: static; }
+    .cv-row-head { grid-template-columns: 54px 1fr 24px; }
+    .cv-role { display: none; }
+    .cv-body-inner { padding-left: 10px; }
+    .wrap { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- DYNAMIC SVG GOOEY LIQUID-INK FILTERS -->
+<svg style="position: fixed; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+  <defs id="inkDefs"></defs>
+</svg>
+
+<!-- FOLLOW.ART-STYLE COBALT HAND-DRAWN DOODLE PRELOADER -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="doodle-stage">
+    <!-- 1. Hand-drawn cloud / splash -->
+    <svg class="doodle-icon" viewBox="0 0 80 80" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 52 C14 52, 11 41, 19 35 C17 25, 29 19, 37 25 C43 17, 58 21, 57 32 C67 34, 68 49, 57 52 C48 55, 34 55, 24 52 Z"/>
+      <path d="M28 41 C31 36, 39 36, 43 40"/>
+    </svg>
+    <!-- 2. Hand-drawn orbit / sync arrows -->
+    <svg class="doodle-icon" viewBox="0 0 80 80" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 42 C18 27, 42 20, 58 29"/>
+      <path d="M51 22 L59 29 L50 34"/>
+      <path d="M62 38 C62 53, 38 60, 22 51"/>
+      <path d="M29 58 L21 51 L30 46"/>
+    </svg>
+    <!-- 3. Hand-drawn 5-point sketch star -->
+    <svg class="doodle-icon" viewBox="0 0 80 80" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 15 L47 34 L66 35 L51 47 L56 65 L40 54 L23 64 L29 46 L15 35 L34 33 Z"/>
+    </svg>
+    <!-- 4. Hand-drawn lightning / spring squiggle -->
+    <svg class="doodle-icon" viewBox="0 0 80 80" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M45 14 C34 22, 31 27, 46 31 C56 34, 30 40, 29 47 C28 54, 49 52, 50 58 C51 63, 39 66, 31 66"/>
+    </svg>
+    <!-- 5. Hand-drawn smiley face (leads directly into his smiling hero portrait!) -->
+    <svg class="doodle-icon" viewBox="0 0 80 80" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M41 16 C56 15, 66 27, 65 42 C64 57, 52 66, 38 65 C23 64, 14 53, 15 38 C16 24, 27 17, 41 16 Z"/>
+      <path d="M31 32 L31 37"/>
+      <path d="M49 32 L49 37"/>
+      <path d="M27 45 C32 54, 48 54, 53 45"/>
+    </svg>
+  </div>
+</div>
+
+<!-- TOP PILL NAV (Centered nav + Email/Copy, scrolls away cleanly!) -->
+<header class="topbar">
+  <div></div>
+
+  <nav class="pill-group pill-nav" aria-label="Навигация">
+    <a href="#experience">Опыт</a>
+    <a href="#videos">Видео</a>
+    <a href="#stack">Стек</a>
+    <a href="#contact">Резюме</a>
+  </nav>
+
+  <div class="topbar-right">
+    <div class="pill-group pill-contact">
+      <a class="pill-handle" href="mailto:shcherninin@gmail.com">shcherninin@gmail.com</a>
+      <button class="pill-cta" onclick="copyContact('shcherninin@gmail.com', 'Email скопирован')">Copy</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO (Cleaned up per annotations!) -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-swiss-grid">
+        <div class="hero-left-col">
+          <div class="portrait-box blur-in" style="--d: 0.1s;">
+            <img class="portrait-img" src="assets/photo.jpg" alt="Константин Щербинин">
+            <div class="handwritten-note">↑ да, это я :)</div>
+          </div>
+
+          <div class="micro-meta blur-in" style="--d: 0.25s;">
+            <strong><span class="live-dot"></span>Open to work</strong>
+            Студент НГУ
+          </div>
+        </div>
+
+        <div class="hero-right-col">
+          <h1 class="display-name" data-ink-group>
+            <span class="ink-line">Константин</span>
+            <span class="ink-line">Щербинин</span>
+          </h1>
+
+          <div class="display-statement" data-ink-group data-ink-delay="220">
+            <span class="ink-line">Открыт к новому,</span>
+            <span class="ink-line">быстро разбираюсь</span>
+            <span class="ink-line"><span class="muted">и довожу до результата.</span></span>
+          </div>
+
+          <p class="hero-bio blur-in" style="--d: 0.36s;">
+            Молод, амбициозен и голоден до новых побед. Многое знаю и понимаю, а если нет — с энтузиазмом разбираюсь и ускоряю работу через ИИ. Ценю прямолинейность, внимание к деталям и живую командную работу.
+          </p>
+
+          <div class="hero-actions blur-in" style="--d: 0.44s;">
+            <a class="btn-ink" href="https://t.me/whatisresell" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+            <a class="btn-outline" href="#experience">Смотреть опыт ↓</a>
+            <a class="btn-outline" href="assets/Shcherbinin_KS_Resume.pdf" target="_blank">PDF-резюме ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIG SWISS STATEMENT -->
+  <section class="manifesto">
+    <div class="wrap">
+      <div class="manifesto-text" data-ink-group>
+        <span class="ink-line">Быстро разбираюсь</span>
+        <span class="ink-line">в новом, строю с ИИ</span>
+        <span class="ink-line"><span class="ghost">и довожу до результата.</span></span>
+      </div>
+      <div class="manifesto-sub blur-in" style="--d: 0.25s;">
+        <span>WORK &amp; PROOF OF WORK · 22—26</span>
+        <span>SCROLL ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / EXPERIENCE & CASES (FIRST!) -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-grid">
+        <div class="section-label">
+          <div class="section-index">01 / RESUME</div>
+          <h2 class="section-h2" data-ink-group>
+            <span class="ink-line">Опыт</span>
+            <span class="ink-line">и кейсы</span>
+          </h2>
+          <p class="section-note blur-in">Кликай по любой строчке — внутри задачи, цифры и ссылки на результат.</p>
+          <div class="handwritten-note" style="margin-top: 14px;">← нажми, чтобы раскрыть</div>
+        </div>
+
+        <div class="cv-table">
+          <div class="cv-row blur-in" style="--d: 0.04s;">
+            <div class="cv-row-head" onclick="toggleRow(this)">
+              <div class="cv-year">CASE</div>
+              <div class="cv-company">Dune Dashboard · Towns <span class="cv-highlight">30K+ views</span></div>
+              <div class="cv-role">SQL-аналитика · виральный кейс</div>
+              <div class="cv-plus">+</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-body-inner">
+                <ul>
+                  <li>Самостоятельно изучил ончейн-данные и написал SQL-запросы для дашборда активности проекта Towns.</li>
+                  <li>Органически набрал <strong>30 000+ просмотров</strong> и получил <strong>официальный репост от команды Towns</strong>.</li>
+                </ul>
+                <a class="inline-link" href="https://dune.com/mineralchik/towns" target="_blank" rel="noopener">Открыть дашборд в Dune ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-row blur-in" style="--d: 0.08s;" id="bot">
+            <div class="cv-row-head" onclick="toggleRow(this)">
+              <div class="cv-year">CASE</div>
+              <div class="cv-company">Telegram-бот · Entered <span class="cv-highlight">interactive</span></div>
+              <div class="cv-role">Свой бот-сервис с нуля · Claude Code</div>
+              <div class="cv-plus">+</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-body-inner">
+                <p style="margin-bottom: 14px;">Запустил собственный бот-сервис в Telegram: каталог, профиль, реферальная система, баланс и приём заявок. Покликай кнопки прямо в окне ниже 👇</p>
+                <div class="bot-minimal-wrap">
+                  <div class="tg-shell">
+                    <div class="tg-pill-top">
+                      <div class="tg-pill-ava">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                          <rect x="2" y="10" width="4" height="4" fill="#fff"/>
+                          <rect x="6" y="6" width="4" height="4" fill="#fff"/>
+                          <rect x="10" y="2" width="4" height="4" fill="#fff"/>
+                        </svg>
+                      </div>
+                      <div>
+                        <div class="tg-pill-name">Entered | Shop</div>
+                        <div class="tg-pill-sub">бот</div>
+                      </div>
+                    </div>
+
+                    <div id="tgBotMount"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-row blur-in" style="--d: 0.1s;">
+            <div class="cv-row-head" onclick="toggleRow(this)">
+              <div class="cv-year">'26</div>
+              <div class="cv-company">FC NSU</div>
+              <div class="cv-role">Координатор контента и ивентов</div>
+              <div class="cv-plus">+</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-body-inner">
+                <ul>
+                  <li>Создаю контент для соцсетей Финансового клуба НГУ: сценарии и выпуск Reels, посты, промо-анонсы.</li>
+                  <li>Организую и контролирую оффлайн и онлайн-мероприятия клуба.</li>
+                </ul>
+                <a class="inline-link" href="https://vk.ru/financialclubnsu" target="_blank" rel="noopener">Сообщество VK ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-row blur-in" style="--d: 0.16s;">
+            <div class="cv-row-head" onclick="toggleRow(this)">
+              <div class="cv-year">'25</div>
+              <div class="cv-company">Стартап Corca (EdTech)</div>
+              <div class="cv-role">Бизнес-ассистент фаундера · EU/US</div>
+              <div class="cv-plus">+</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-body-inner">
+                <ul>
+                  <li>Работал <strong>напрямую с фаундером</strong> на ранней стадии стартапа.</li>
+                  <li>Проводил ресёрч и скоринг потенциальных партнёров на рынках Европы и США.</li>
+                  <li>Тестировал новые фичи продукта и передавал структурированный фидбек команде.</li>
+                </ul>
+                <a class="inline-link" href="https://corca.app/" target="_blank" rel="noopener">corca.app ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-row blur-in" style="--d: 0.22s;">
+            <div class="cv-row-head" onclick="toggleRow(this)">
+              <div class="cv-year">'25</div>
+              <div class="cv-company">MTS URENT <span class="cv-highlight">8 чел.</span></div>
+              <div class="cv-role">Координатор операций</div>
+              <div class="cv-plus">+</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-body-inner">
+                <ul>
+                  <li>Управлял полевой командой из <strong>8 человек</strong> в 5 районах города.</li>
+                  <li>Обеспечил ежедневную релокацию <strong>80–100 самокатов</strong>, отчётность и оперативное решение нештатных ситуаций в поле.</li>
+                </ul>
+                <a class="inline-link" href="https://urent.ru/" target="_blank" rel="noopener">urent.ru ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-row blur-in" style="--d: 0.28s;">
+            <div class="cv-row-head" onclick="toggleRow(this)">
+              <div class="cv-year">'22</div>
+              <div class="cv-company">Fruututu NFT Alpha</div>
+              <div class="cv-role">Community-менеджер · CIS &amp; EU</div>
+              <div class="cv-plus">+</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-body-inner">
+                <ul>
+                  <li>Вёл X (Twitter) и Discord от имени Web3-проекта на ранней стадии.</li>
+                  <li>Выстроил модерацию и органический рост комьюнити до <strong>100+ активных участников</strong> (аудитория CIS &amp; EU).</li>
+                  <li>Писал посты, анонсы и участвовал в контент-брейнштормах команды.</li>
+                </ul>
+                <a class="inline-link" href="https://x.com/FruututuAlpha" target="_blank" rel="noopener">x.com/FruututuAlpha ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / AI-ВИДЕО (SECOND! ALL 3 EQUAL SIZE IN ONE ROW WITH AUTOPLAY!) -->
+  <section class="section" id="videos">
+    <div class="wrap">
+      <div class="section-grid">
+        <div class="section-label">
+          <div class="section-index">02 / SHOWREEL</div>
+          <h2 class="section-h2" data-ink-group>
+            <span class="ink-line">AI-видео</span>
+          </h2>
+        </div>
+
+        <div class="video-row-3">
+          <!-- Video 1: Aston Martin -->
+          <article class="video-card blur-in" style="--d: 0.04s;">
+            <div class="video-stage" onclick="openLightbox('assets/videos/aston_web.mp4')">
+              <video src="assets/videos/aston_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <span class="sound-pill">🔊 Развернуть</span>
+            </div>
+            <div class="video-caption">
+              <div class="video-tags">
+                <span class="v-tag">AI Video</span>
+                <span class="v-tag">Higgsfield</span>
+              </div>
+              <h3>Aston Martin — AI-концепт</h3>
+              <p>Динамичный бренд-концепт с генеративным AI-видео и рекламной подачей.</p>
+            </div>
+          </article>
+
+          <!-- Video 2: FC NSU Pixel Promo -->
+          <article class="video-card blur-in" style="--d: 0.12s;">
+            <div class="video-stage" onclick="openLightbox('assets/videos/fcnsu_web.mp4')">
+              <video src="assets/videos/fcnsu_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <span class="sound-pill">🔊 Развернуть</span>
+            </div>
+            <div class="video-caption">
+              <div class="video-tags">
+                <span class="v-tag">Reels</span>
+                <span class="v-tag">FC NSU</span>
+              </div>
+              <h3>Промо набора в клуб НГУ</h3>
+              <p>Пиксельный промо-ролик для привлечения студентов в Financial Club NSU.</p>
+            </div>
+          </article>
+
+          <!-- Video 3: Static Logo Animation -->
+          <article class="video-card blur-in" style="--d: 0.20s;">
+            <div class="video-stage" onclick="openLightbox('assets/videos/logo_web.mp4')">
+              <video src="assets/videos/logo_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <span class="sound-pill">🔊 Развернуть</span>
+            </div>
+            <div class="video-caption">
+              <div class="video-tags">
+                <span class="v-tag">AI Motion</span>
+                <span class="v-tag">Brand Asset</span>
+              </div>
+              <h3>Оживление логотипа</h3>
+              <p>Превращение статичного логотипа в живой моушн-ассет для соцсетей.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / STACK -->
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="section-grid">
+        <div class="section-label">
+          <div class="section-index">03 / TOOLKIT</div>
+          <h2 class="section-h2" data-ink-group>
+            <span class="ink-line">Стек и</span>
+            <span class="ink-line">база</span>
+          </h2>
+          <p class="section-note blur-in">Инструменты, которыми пользуюсь в работе каждый день.</p>
+        </div>
+
+        <div class="skills-cols blur-in">
+          <div class="skill-col">
+            <h4>AI &amp; Автоматизация</h4>
+            <ul class="skill-list">
+              <li>Claude Code <span>билдинг и скрипты</span></li>
+              <li>Higgsfield <span>AI-видео</span></li>
+              <li>Google AI tools <span>ресёрч и контент</span></li>
+              <li>Anthropic Academy <span>обучение AI</span></li>
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h4>Маркетинг &amp; Продукт</h4>
+            <ul class="skill-list">
+              <li>Reels / Shorts <span>сценарии и продакшн</span></li>
+              <li>Figma / Notion <span>дизайн и базы</span></li>
+              <li>TG / X / Discord / VK <span>комьюнити</span></li>
+              <li>Dune (SQL) <span>ончейн-аналитика</span></li>
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h4>Образование &amp; Языки</h4>
+            <ul class="skill-list">
+              <li>НГУ · Менеджмент <span>3 курс · Топ-10 РФ</span></li>
+              <li>Альфа-Банк <span>курс продаж</span></li>
+              <li>Английский <span>B1 (EU/US ресёрч)</span></li>
+              <li>Формат <span>удалённо</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING MANIFESTO + SINGLE ORIGINAL RESUME PDF -->
+  <section class="closing" id="contact">
+    <div class="wrap">
+      <div class="clock-statement" data-ink-group>
+        <span class="ink-line">Готов включиться</span>
+        <span class="ink-line">в сильную команду</span>
+        <span class="ink-line">уже сегодня <span class="clock-badge" id="nskClock">(00:00:00 НСК)</span></span>
+      </div>
+
+      <div class="contact-row blur-in">
+        <div>
+          <div style="font-size: 13px; color: var(--ink-2); margin-bottom: 10px;">Написать напрямую (отвечаю быстро):</div>
+          <a class="big-contact-link" href="https://t.me/whatisresell" target="_blank" rel="noopener">t.me/whatisresell ↗</a>
+          <div class="pdf-strip">
+            <a class="pdf-chip" href="assets/Shcherbinin_KS_Resume.pdf" download="Резюме_ЩербининКС.pdf" target="_blank">Скачать резюме (PDF) ↓</a>
+          </div>
+        </div>
+
+        <div style="text-align: right;">
+          <div style="font-size: 13px; color: var(--ink-2); margin-bottom: 6px;">Почта и телефон:</div>
+          <div style="font-size: 15px; font-weight: 500;">
+            <a href="mailto:shcherninin@gmail.com" style="color: var(--ink); text-decoration: none;">shcherninin@gmail.com</a>
+          </div>
+          <div style="font-size: 14px; color: var(--ink-2); margin-top: 2px;">+7 (913) 796-20-52</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>КОНСТАНТИН ЩЕРБИНИН · © '26</span>
+        <span>НОВОСИБИРСК (МСК+4) · OPEN TO WORK</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FULLSCREEN VIDEO LIGHTBOX WITH SOUND -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">Закрыть ✕</button>
+    <video id="lightboxVideo" controls autoplay playsinline></video>
+  </div>
+</div>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+  // Repeatable Bidirectional SVG Gooey Liquid Black-Ink Morph Reveal (plays on EVERY scroll in & out!)
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const defs = document.getElementById('inkDefs');
+  let fCount = 0;
+
+  function cleanupInk(el) {
+    if (el._inkTimer) { clearTimeout(el._inkTimer); el._inkTimer = null; }
+    if (el._inkRaf) { cancelAnimationFrame(el._inkRaf); el._inkRaf = null; }
+    if (el._inkFilter) { el._inkFilter.remove(); el._inkFilter = null; }
+  }
+
+  function createInkFilter(el, initStd) {
+    cleanupInk(el);
+    const id = 'ink-w-' + (++fCount);
+    const filter = document.createElementNS(SVG_NS, 'filter');
+    filter.setAttribute('id', id);
+    filter.setAttribute('x', '-15%');
+    filter.setAttribute('y', '-35%');
+    filter.setAttribute('width', '130%');
+    filter.setAttribute('height', '170%');
+
+    const blur = document.createElementNS(SVG_NS, 'feGaussianBlur');
+    blur.setAttribute('in', 'SourceGraphic');
+    blur.setAttribute('stdDeviation', String(initStd));
+    blur.setAttribute('result', 'b');
+
+    const mat = document.createElementNS(SVG_NS, 'feColorMatrix');
+    mat.setAttribute('in', 'b');
+    mat.setAttribute('mode', 'matrix');
+    mat.setAttribute('values', '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12');
+
+    filter.appendChild(blur);
+    filter.appendChild(mat);
+    defs.appendChild(filter);
+    el._inkFilter = filter;
+    return { id, blur, mat, filter };
+  }
+
+  function animateInkIn(el, delayMs = 0) {
+    const { id, blur, mat } = createInkFilter(el, 12);
+    el.style.filter = `url(#${id})`;
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(6px)';
+
+    el._inkTimer = setTimeout(() => {
+      const duration = 900;
+      const start = performance.now();
+
+      function frame(now) {
+        const raw = Math.min(1, (now - start) / duration);
+        const t = 1 - Math.pow(1 - raw, 3.2);
+
+        const std = Math.max(0, 12 * (1 - t));
+        blur.setAttribute('stdDeviation', std.toFixed(2));
+
+        const goo = raw < 0.72 ? 1 : Math.max(0, 1 - (raw - 0.72) / 0.28);
+        const mult = 1 + 29 * goo;
+        const off = -12 * goo;
+        mat.setAttribute('values', `1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${mult.toFixed(2)} ${off.toFixed(2)}`);
+
+        el.style.opacity = Math.min(1, raw * 3.5).toFixed(3);
+        el.style.transform = `translateY(${(6 * (1 - t)).toFixed(2)}px)`;
+
+        if (raw < 1) {
+          el._inkRaf = requestAnimationFrame(frame);
+        } else {
+          el.style.filter = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          cleanupInk(el);
+        }
+      }
+      el._inkRaf = requestAnimationFrame(frame);
+    }, delayMs);
+  }
+
+  function animateInkOut(el) {
+    // Smoothly dissolve back into liquid ink blobs & fade out when leaving viewport
+    const { id, blur, mat } = createInkFilter(el, 0);
+    el.style.filter = `url(#${id})`;
+    const duration = 360;
+    const start = performance.now();
+
+    function frame(now) {
+      const raw = Math.min(1, (now - start) / duration);
+      const t = raw * raw;
+      const std = 11 * t;
+      blur.setAttribute('stdDeviation', std.toFixed(2));
+
+      const mult = 1 + 28 * t;
+      const off = -11 * t;
+      mat.setAttribute('values', `1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${mult.toFixed(2)} ${off.toFixed(2)}`);
+
+      el.style.opacity = Math.max(0, 1 - raw * 1.15).toFixed(3);
+      el.style.transform = `translateY(${(6 * t).toFixed(2)}px)`;
+
+      if (raw < 1) {
+        el._inkRaf = requestAnimationFrame(frame);
+      } else {
+        el.style.opacity = '0';
+        el.style.filter = 'none';
+        cleanupInk(el);
+      }
+    }
+    el._inkRaf = requestAnimationFrame(frame);
+  }
+
+  function runInkGroup(group, entering) {
+    const lines = group.querySelectorAll('.ink-line');
+    if (entering) {
+      if (group.dataset.inkState === 'in') return;
+      group.dataset.inkState = 'in';
+      const isFirst = !group.dataset.inkSeen;
+      group.dataset.inkSeen = '1';
+      const baseDelay = isFirst ? parseInt(group.dataset.inkDelay || '0', 10) : 0;
+      lines.forEach((line, i) => animateInkIn(line, baseDelay + i * 145));
+    } else {
+      if (group.dataset.inkState !== 'in') return;
+      group.dataset.inkState = 'out';
+      lines.forEach((line) => animateInkOut(line));
+    }
+  }
+
+  const inkIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => runInkGroup(e.target, e.isIntersecting));
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+  const blurIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) e.target.classList.add('is-visible');
+      else e.target.classList.remove('is-visible');
+    });
+  }, { threshold: 0.06 });
+
+  // Follow.art-style Cobalt hand-drawn doodle sequence -> upward curtain wipe -> Liquid Ink reveal!
+  window.addEventListener('DOMContentLoaded', () => {
+    const pre = document.getElementById('preloader');
+    const icons = Array.from(document.querySelectorAll('.doodle-icon'));
+    const stepMs = 240; // crisp rhythmic swap like follow.art
+    let idx = 0;
+
+    function nextDoodle() {
+      if (idx > 0) {
+        icons[idx - 1].classList.remove('active');
+        icons[idx - 1].classList.add('out');
+      }
+      if (idx < icons.length) {
+        icons[idx].classList.add('active');
+        idx++;
+        setTimeout(nextDoodle, idx === icons.length ? 340 : stepMs);
+      } else {
+        // Lift the cobalt curtain smoothly and start Liquid Ink reveals right as Hero appears!
+        pre.classList.add('done');
+        setTimeout(() => {
+          document.querySelectorAll('[data-ink-group]').forEach(g => inkIO.observe(g));
+          document.querySelectorAll('.blur-in').forEach(b => blurIO.observe(b));
+        }, 220);
+      }
+    }
+
+    setTimeout(nextDoodle, 110);
+  });
+
+  // Role Switcher
+  const modes = {
+    all: {
+      lines: ['Делаю AI-видео,', 'контент и продукты', '<span class="muted">с фокусом на результат.</span>'],
+      bio: 'Собрал SQL-дашборд в Dune на <strong>30 000+ просмотров</strong> (репост от проекта), запустил свой <strong>Telegram-бот + магазин</strong>, работал напрямую с фаундером стартапа и ускоряю задачи через <strong>Claude Code, Higgsfield и Google AI</strong>.'
+    },
+    marketing: {
+      lines: ['Снимаю Reels, AI-видео', 'и строю контент', '<span class="muted">под заявки и охваты.</span>'],
+      bio: 'Работаю с <strong>Higgsfield, Figma, Reels и соцсетями</strong> (FC NSU, Fruututu CIS & EU). Понимаю коммерческую воронку на опыте своего онлайн-магазина и умею делать виральные кейсы (<strong>30K+ просмотров в Dune</strong>).'
+    },
+    ai: {
+      lines: ['Билдю с ИИ,', 'ускоряю процессы', '<span class="muted">и снимаю рутину.</span>'],
+      bio: 'Прошёл <strong>Anthropic Academy</strong>, использую <strong>Claude Code и Google AI</strong> каждый день. Собрал свой Telegram-бот, работал напрямую с фаундером EdTech-стартапа Corca (EU/US) и управлял командой из 8 человек в MTS URENT.'
+    }
+  };
+
+  function switchMode(key, btn) {
+    document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const m = modes[key];
+    const h = document.getElementById('roleHeadline');
+    h.innerHTML = m.lines.map(l => `<span class="ink-line">${l}</span>`).join('');
+    h.querySelectorAll('.ink-line').forEach((line, i) => animateInkLine(line, i * 110));
+    document.getElementById('roleBio').innerHTML = m.bio;
+  }
+
+  // Reliable autoplay when videos scroll into view
+  const videoIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        v.muted = true;
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.video-stage video').forEach(v => {
+    v.muted = true;
+    videoIO.observe(v);
+  });
+
+  // Lightbox video player with sound
+  function openLightbox(src) {
+    const lb = document.getElementById('lightbox');
+    const vid = document.getElementById('lightboxVideo');
+    vid.src = src;
+    lb.classList.add('open');
+    vid.play().catch(() => {});
+  }
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox');
+    const vid = document.getElementById('lightboxVideo');
+    lb.classList.remove('open');
+    vid.pause();
+    vid.removeAttribute('src');
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+  function toggleRow(head) {
+    const row = head.parentElement;
+    const body = row.querySelector('.cv-body');
+    const isOpen = row.classList.contains('open');
+    if (isOpen) {
+      row.classList.remove('open');
+      body.style.maxHeight = '0px';
+    } else {
+      row.classList.add('open');
+      body.style.maxHeight = (body.scrollHeight + 80) + 'px';
+    }
+  }
+
+  // 1-to-1 Interactive Telegram Bot (Entered style — clean multi-screen editMessage UI!)
+  const stairsArt = `
+    <svg width="165" height="132" viewBox="0 0 165 132" fill="none">
+      <defs>
+        <radialGradient id="orbG" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#6088FF"/>
+          <stop offset="55%" stop-color="#1432F0"/>
+          <stop offset="100%" stop-color="#050F7A"/>
+        </radialGradient>
+        <linearGradient id="stairG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1E3CFF"/>
+          <stop offset="100%" stop-color="#8DA4FF" stop-opacity="0.55"/>
+        </linearGradient>
+      </defs>
+      <circle cx="96" cy="34" r="21" fill="url(#orbG)"/>
+      <path d="M22 132 V112 H46 V94 H70 V76 H94 V58 H118 V40 H165 V132 Z" fill="url(#stairG)"/>
+      <rect x="118" y="40" width="12" height="12" fill="#1F3DFF" opacity="0.5"/>
+      <rect x="94" y="58" width="12" height="12" fill="#1F3DFF" opacity="0.65"/>
+      <rect x="70" y="76" width="12" height="12" fill="#1F3DFF" opacity="0.8"/>
+      <rect x="46" y="94" width="12" height="12" fill="#1F3DFF" opacity="0.9"/>
+      <rect x="22" y="112" width="12" height="12" fill="#0B24DB"/>
+    </svg>`;
+
+  const catalogArt = `
+    <svg width="136" height="106" viewBox="0 0 136 106" fill="none" style="margin-right: 12px;">
+      <defs>
+        <linearGradient id="catSq" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#081BC9"/>
+          <stop offset="100%" stop-color="#224BFF"/>
+        </linearGradient>
+      </defs>
+      <rect x="8" y="8" width="120" height="90" rx="14" fill="url(#catSq)"/>
+      <rect x="16" y="78" width="8" height="8" fill="#fff" opacity="0.75"/>
+      <rect x="24" y="78" width="8" height="8" fill="#fff" opacity="0.45"/>
+      <rect x="16" y="70" width="8" height="8" fill="#fff" opacity="0.45"/>
+      <rect x="112" y="16" width="8" height="8" fill="#fff" opacity="0.75"/>
+      <rect x="104" y="16" width="8" height="8" fill="#fff" opacity="0.4"/>
+      <rect x="112" y="24" width="8" height="8" fill="#fff" opacity="0.4"/>
+      <text x="68" y="58" text-anchor="middle" fill="#fff" font-family="Inter Tight, sans-serif" font-size="16" font-weight="700" letter-spacing="0.06em">CATALOG</text>
+    </svg>`;
+
+  const tgScreens = {
+    home: {
+      icon: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="10" width="4" height="4" fill="#fff"/><rect x="6" y="6" width="4" height="4" fill="#fff"/><rect x="10" y="2" width="4" height="4" fill="#fff"/></svg>`,
+      title: `ENTERED <span>SHOP</span>`,
+      sub: `Твой проводник в мир цифровых сервисов без лишних сложностей.`,
+      art: stairsArt,
+      body: `<p>Мы рады приветствовать тебя! 👋</p><p>Здесь ты можешь быстро и безопасно оформить нужный цифровой сервис или купить готовый доступ.</p>`,
+      time: `15:34`,
+      rows: [
+        [{ label: '🛍 Каталог', action: 'catalog', primary: true }],
+        [{ label: '👤 Профиль', action: 'profile' }, { label: '👥 Рефералы', action: 'ref' }],
+        [{ label: '💳 Баланс', action: 'balance' }, { label: '💬 Поддержка', action: 'support' }]
+      ]
+    },
+    catalog: {
+      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+      title: `Каталог`,
+      sub: `Быстрое обслуживание и личный менеджер. Фиксированная цена, гарантия на всё.`,
+      art: catalogArt,
+      body: `<p><strong>Каталог</strong></p><p>Выберите нужную позицию или оформите индивидуальный заказ:</p>`,
+      time: `изменено 15:34`,
+      rows: [
+        [{ label: '✦ Доступ Standard · 3 500 ₽', action: 'item1' }],
+        [{ label: '✦ Доступ Pro (под ключ) · 3 750 ₽', action: 'item2' }],
+        [{ label: 'Свой заказ', action: 'custom' }],
+        [{ label: 'В главное меню', action: 'home' }]
+      ]
+    },
+    item1: {
+      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>`,
+      title: `Standard`,
+      sub: `Фиксированная цена · Гарантия и поддержка менеджера.`,
+      art: catalogArt,
+      body: `<p><strong>Доступ Standard · 3 500 ₽</strong></p><p>Мгновенное оформление заявки, проверка и выдача с инструкцией. Оплата напрямую с баланса бота.</p>`,
+      time: `изменено 15:35`,
+      rows: [
+        [{ label: '⚡ Оформить заявку (демо)', action: 'ordered', primary: true }],
+        [{ label: '← Назад в каталог', action: 'catalog' }, { label: 'В меню', action: 'home' }]
+      ]
+    },
+    item2: {
+      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>`,
+      title: `Pro <span>под ключ</span>`,
+      sub: `Полное сопровождение + приоритетная поддержка.`,
+      art: catalogArt,
+      body: `<p><strong>Доступ Pro · 3 750 ₽</strong></p><p>Готовое решение под ключ с расширенной гарантией и личным сопровождением на всех этапах.</p>`,
+      time: `изменено 15:35`,
+      rows: [
+        [{ label: '⚡ Оформить заявку (демо)', action: 'ordered', primary: true }],
+        [{ label: '← Назад в каталог', action: 'catalog' }, { label: 'В меню', action: 'home' }]
+      ]
+    },
+    custom: {
+      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+      title: `Свой заказ`,
+      sub: `Индивидуальный подбор под вашу задачу.`,
+      art: stairsArt,
+      body: `<p><strong>Индивидуальный заказ</strong></p><p>Опишите нужный сервис — заявка автоматически уходит менеджеру с расчётом сроков и цены за 5 минут.</p>`,
+      time: `изменено 15:35`,
+      rows: [
+        [{ label: '← Назад в каталог', action: 'catalog' }, { label: 'В главное меню', action: 'home' }]
+      ]
+    },
+    ordered: {
+      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>`,
+      title: `Заказ #1042`,
+      sub: `Статус: принят в работу · Автоуведомление менеджеру.`,
+      art: stairsArt,
+      body: `<p><strong>Готово!</strong> (это демо-сценарий)</p><p>В живом боте здесь создаётся тикет в CRM/админке, списывается баланс и подключается поддержка.</p>`,
+      time: `изменено 15:36`,
+      rows: [
+        [{ label: '← В главное меню', action: 'home', primary: true }]
+      ]
+    },
+    profile: {
+      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>`,
+      title: `Профиль`,
+      sub: `Личный кабинет и история заказов.`,
+      art: stairsArt,
+      body: `<p><strong>Профиль клиента</strong></p><p>ID: <code>#849201</code> · Заказов: <strong>3</strong> · Статус: <strong>VIP</strong><br>Баланс: <strong>4 200 ₽</strong></p>`,
+      time: `изменено 15:35`,
+      rows: [
+        [{ label: '🛍 Перейти в каталог', action: 'catalog', primary: true }],
+        [{ label: '← В главное меню', action: 'home' }]
+      ]
+    },
+    ref: {
+      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>`,
+      title: `Рефералы`,
+      sub: `Автоматическая партнёрская программа внутри бота.`,
+      art: stairsArt,
+      body: `<p><strong>Реферальная система</strong></p><p>Приглашай друзей по личной ссылке и получай <strong>10% с каждого заказа</strong> на внутренний баланс автоматически.</p>`,
+      time: `изменено 15:35`,
+      rows: [
+        [{ label: '← В главное меню', action: 'home' }]
+      ]
+    },
+    balance: {
+      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>`,
+      title: `Баланс`,
+      sub: `Мгновенное пополнение и учёт транзакций.`,
+      art: stairsArt,
+      body: `<p><strong>Текущий баланс: 4 200 ₽</strong></p><p>Подключено автопополнение, история операций и мгновенная оплата позиций из каталога.</p>`,
+      time: `изменено 15:35`,
+      rows: [
+        [{ label: '🛍 Перейти в каталог', action: 'catalog', primary: true }],
+        [{ label: '← В главное меню', action: 'home' }]
+      ]
+    },
+    support: {
+      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+      title: `Поддержка`,
+      sub: `Личный менеджер и быстрые ответы.`,
+      art: stairsArt,
+      body: `<p><strong>Служба заботы</strong></p><p>Среднее время ответа — 5 минут. Все обращения структурируются и доводятся до решения.</p>`,
+      time: `изменено 15:35`,
+      rows: [
+        [{ label: '← В главное меню', action: 'home' }]
+      ]
+    }
+  };
+
+  function renderTgBot(screenKey) {
+    const mount = document.getElementById('tgBotMount');
+    const s = tgScreens[screenKey] || tgScreens.home;
+    const kbHtml = s.rows.map(row => {
+      const cls = row.length === 2 ? 'cols-2' : 'cols-1';
+      return `<div class="tg-kb-row ${cls}">${row.map(b =>
+        `<button type="button" class="tg-key ${b.primary ? 'primary' : ''}" onclick="renderTgBot('${b.action}')">${b.label}</button>`
+      ).join('')}</div>`;
+    }).join('');
+
+    mount.innerHTML = `
+      <div class="tg-card">
+        <div class="tg-banner">
+          <div class="tg-banner-left">
+            <div class="tg-app-icon">${s.icon}</div>
+            <div class="tg-banner-title">${s.title}</div>
+            <div class="tg-banner-desc">${s.sub}</div>
+          </div>
+          <div class="tg-banner-art">${s.art}</div>
+        </div>
+        <div class="tg-card-text">
+          ${s.body}
+          <span class="tg-time">${s.time}</span>
+        </div>
+      </div>
+      <div class="tg-kb">${kbHtml}</div>
+    `;
+
+    // Keep parent accordion height synced cleanly when switching screens
+    const botRow = document.getElementById('bot');
+    if (botRow && botRow.classList.contains('open')) {
+      const body = botRow.querySelector('.cv-body');
+      body.style.maxHeight = (body.scrollHeight + 40) + 'px';
+    }
+  }
+  renderTgBot('home');
+
+  function updateClock() {
+    const fmt = new Intl.DateTimeFormat('ru-RU', {
+      timeZone: 'Asia/Novosibirsk',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    }).format(new Date());
+    const el = document.getElementById('nskClock');
+    if (el) el.textContent = `(${fmt} НСК)`;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  function copyContact(val, msg) {
+    navigator.clipboard.writeText(val).then(() => {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    });
+  }
+</script>
+</body>
+</html>
