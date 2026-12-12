@@ -365,7 +365,7 @@
   }
   .section-grid {
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 36px;
     align-items: start;
   }
@@ -473,13 +473,92 @@
     font-size: 13.5px;
   }
 
-  /* ===== AI-VIDEO: ALL 3 EQUAL-SIZE IN ONE HORIZONTAL ROW WITH AUTOPLAY! ===== */
-  .video-row-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+  /* ===== AI-VIDEO: SWIPEABLE 5-VIDEO CAROUSEL WITH AUTOPLAY ===== */
+  .video-carousel-wrap {
+    min-width: 0;
+    position: relative;
   }
+  .video-carousel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .video-carousel-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .video-counter {
+    color: var(--ink);
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .video-swipe-hint {
+    color: var(--ink-3);
+    font-size: 11.5px;
+  }
+  .video-carousel-arrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s var(--ease), opacity 0.18s ease;
+  }
+  .carousel-btn:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .carousel-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .video-carousel-viewport {
+    position: relative;
+  }
+  .video-carousel-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px 10px;
+    cursor: grab;
+  }
+  .video-carousel-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+  }
+  .video-carousel-track::-webkit-scrollbar { display: none; }
   .video-card {
+    flex: 0 0 278px;
+    scroll-snap-align: start;
     border: 1px solid var(--line);
     border-radius: 18px;
     overflow: hidden;
@@ -505,6 +584,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    pointer-events: none;
     transition: transform 0.45s var(--ease);
   }
   .video-card:hover .video-stage video {
@@ -558,6 +638,28 @@
     color: var(--ink-2);
     line-height: 1.45;
   }
+  .video-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .video-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: var(--line);
+    cursor: pointer;
+    transition: width 0.25s var(--ease), background 0.2s ease;
+  }
+  .video-dot:hover { background: var(--ink-3); }
+  .video-dot.active {
+    width: 24px;
+    background: var(--cobalt);
+  }
 
   /* Lightbox modal for watching any video with full controls + sound */
   .lightbox {
@@ -604,6 +706,33 @@
     font-weight: 600;
     cursor: pointer;
     font-family: inherit;
+  }
+  .lightbox-nav {
+    position: absolute;
+    top: -42px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lightbox-nav-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.18s ease;
+  }
+  .lightbox-nav-btn:hover { background: rgba(255,255,255,0.28); }
+  .lightbox-counter {
+    color: rgba(255,255,255,0.75);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 0 6px;
   }
 
   /* ===== AUTHENTIC INTERACTIVE TELEGRAM BOT REPLICA (1-to-1 ENTERED STYLE) ===== */
@@ -858,7 +987,7 @@
   @media (max-width: 900px) {
     .topbar { padding: 0 14px; top: 14px; grid-template-columns: 1fr; }
     .pill-nav { display: none; }
-    .hero-swiss-grid, .section-grid, .video-row-3, .skills-cols { grid-template-columns: 1fr; }
+    .hero-swiss-grid, .section-grid, .skills-cols { grid-template-columns: 1fr; }
     .hero-left-col {
       border-right: none; border-bottom: 1px solid var(--line);
       padding: 0 0 24px 0; flex-direction: row; align-items: center;
@@ -869,6 +998,18 @@
     .cv-role { display: none; }
     .cv-body-inner { padding-left: 10px; }
     .wrap { padding: 0 20px; }
+    .video-carousel-track {
+      margin: 0 -20px;
+      padding: 4px 20px 10px;
+      scroll-padding-inline: 20px;
+      gap: 12px;
+    }
+    .video-card {
+      flex: 0 0 min(78vw, 290px);
+    }
+    .video-stage {
+      aspect-ratio: 9 / 13;
+    }
   }
 </style>
 </head>
@@ -1119,7 +1260,7 @@
     </div>
   </section>
 
-  <!-- 02 / AI-ВИДЕО (SECOND! ALL 3 EQUAL SIZE IN ONE ROW WITH AUTOPLAY!) -->
+  <!-- 02 / AI-ВИДЕО (SWIPEABLE CAROUSEL — ALL 5 VIDEOS) -->
   <section class="section" id="videos">
     <div class="wrap">
       <div class="section-grid">
@@ -1128,56 +1269,106 @@
           <h2 class="section-h2" data-ink-group>
             <span class="ink-line">AI-видео</span>
           </h2>
+          <p class="section-note blur-in">Листай вбок или нажми на ролик, чтобы открыть со звуком.</p>
         </div>
 
-        <div class="video-row-3">
-          <!-- Video 1: Aston Martin -->
-          <article class="video-card blur-in" style="--d: 0.04s;">
-            <div class="video-stage" onclick="openLightbox('assets/videos/aston_web.mp4')">
-              <video src="assets/videos/aston_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
-              <span class="sound-pill">🔊 Развернуть</span>
+        <div class="video-carousel-wrap blur-in" style="--d: 0.06s;">
+          <div class="video-carousel-head">
+            <div class="video-carousel-meta">
+              <span class="video-counter" id="videoCounter">01 / 05</span>
+              <span class="video-swipe-hint">← свайп →</span>
             </div>
-            <div class="video-caption">
-              <div class="video-tags">
-                <span class="v-tag">AI Video</span>
-                <span class="v-tag">Higgsfield</span>
-              </div>
-              <h3>Aston Martin — AI-концепт</h3>
-              <p>Динамичный бренд-концепт с генеративным AI-видео и рекламной подачей.</p>
+            <div class="video-carousel-arrows" aria-label="Навигация по видео">
+              <button class="carousel-btn" id="videoPrev" type="button" aria-label="Предыдущее видео">←</button>
+              <button class="carousel-btn" id="videoNext" type="button" aria-label="Следующее видео">→</button>
             </div>
-          </article>
+          </div>
 
-          <!-- Video 2: FC NSU Pixel Promo -->
-          <article class="video-card blur-in" style="--d: 0.12s;">
-            <div class="video-stage" onclick="openLightbox('assets/videos/fcnsu_web.mp4')">
-              <video src="assets/videos/fcnsu_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
-              <span class="sound-pill">🔊 Развернуть</span>
-            </div>
-            <div class="video-caption">
-              <div class="video-tags">
-                <span class="v-tag">Reels</span>
-                <span class="v-tag">FC NSU</span>
-              </div>
-              <h3>Промо набора в клуб НГУ</h3>
-              <p>Пиксельный промо-ролик для привлечения студентов в Financial Club NSU.</p>
-            </div>
-          </article>
+          <div class="video-carousel-viewport">
+            <div class="video-carousel-track" id="videoTrack">
+              <!-- Video 1: Aston Martin -->
+              <article class="video-card">
+                <div class="video-stage" data-video-src="assets/videos/aston_web.mp4" data-video-idx="0">
+                  <video src="assets/videos/aston_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <span class="sound-pill">🔊 Развернуть</span>
+                </div>
+                <div class="video-caption">
+                  <div class="video-tags">
+                    <span class="v-tag">AI Video</span>
+                    <span class="v-tag">Higgsfield</span>
+                  </div>
+                  <h3>Aston Martin — AI-концепт</h3>
+                  <p>Динамичный бренд-концепт с генеративным AI-видео и рекламной подачей.</p>
+                </div>
+              </article>
 
-          <!-- Video 3: Static Logo Animation -->
-          <article class="video-card blur-in" style="--d: 0.20s;">
-            <div class="video-stage" onclick="openLightbox('assets/videos/logo_web.mp4')">
-              <video src="assets/videos/logo_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
-              <span class="sound-pill">🔊 Развернуть</span>
+              <!-- Video 2: Entered Service Promo -->
+              <article class="video-card">
+                <div class="video-stage" data-video-src="assets/videos/entered_service_web.mp4" data-video-idx="1">
+                  <video src="assets/videos/entered_service_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <span class="sound-pill">🔊 Развернуть</span>
+                </div>
+                <div class="video-caption">
+                  <div class="video-tags">
+                    <span class="v-tag">Motion</span>
+                    <span class="v-tag">Entered</span>
+                  </div>
+                  <h3>Промо-ролик сервиса Entered</h3>
+                  <p>Динамичный вертикальный ролик с моушн-графикой и интерфейсной анимацией.</p>
+                </div>
+              </article>
+
+              <!-- Video 3: Entered Book Flipbook -->
+              <article class="video-card">
+                <div class="video-stage" data-video-src="assets/videos/entered_book_web.mp4" data-video-idx="2">
+                  <video src="assets/videos/entered_book_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <span class="sound-pill">🔊 Развернуть</span>
+                </div>
+                <div class="video-caption">
+                  <div class="video-tags">
+                    <span class="v-tag">Flipbook</span>
+                    <span class="v-tag">Entered</span>
+                  </div>
+                  <h3>Книжная анимация для Entered</h3>
+                  <p>Кинетический флипбук в стиле секретного досье со штампами и саунд-дизайном.</p>
+                </div>
+              </article>
+
+              <!-- Video 4: FC NSU Pixel Promo -->
+              <article class="video-card">
+                <div class="video-stage" data-video-src="assets/videos/fcnsu_web.mp4" data-video-idx="3">
+                  <video src="assets/videos/fcnsu_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <span class="sound-pill">🔊 Развернуть</span>
+                </div>
+                <div class="video-caption">
+                  <div class="video-tags">
+                    <span class="v-tag">Reels</span>
+                    <span class="v-tag">FC NSU</span>
+                  </div>
+                  <h3>Промо набора в клуб НГУ</h3>
+                  <p>Пиксельный промо-ролик для привлечения студентов в Financial Club NSU.</p>
+                </div>
+              </article>
+
+              <!-- Video 5: Static Logo Animation -->
+              <article class="video-card">
+                <div class="video-stage" data-video-src="assets/videos/logo_web.mp4" data-video-idx="4">
+                  <video src="assets/videos/logo_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <span class="sound-pill">🔊 Развернуть</span>
+                </div>
+                <div class="video-caption">
+                  <div class="video-tags">
+                    <span class="v-tag">AI Motion</span>
+                    <span class="v-tag">Brand Asset</span>
+                  </div>
+                  <h3>Оживление логотипа</h3>
+                  <p>Превращение статичного логотипа в живой моушн-ассет для соцсетей.</p>
+                </div>
+              </article>
             </div>
-            <div class="video-caption">
-              <div class="video-tags">
-                <span class="v-tag">AI Motion</span>
-                <span class="v-tag">Brand Asset</span>
-              </div>
-              <h3>Оживление логотипа</h3>
-              <p>Превращение статичного логотипа в живой моушн-ассет для соцсетей.</p>
-            </div>
-          </article>
+          </div>
+
+          <div class="video-dots" id="videoDots" role="tablist" aria-label="Выбор видео"></div>
         </div>
       </div>
     </div>
@@ -1268,6 +1459,11 @@
 <!-- FULLSCREEN VIDEO LIGHTBOX WITH SOUND -->
 <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
   <div class="lightbox-inner">
+    <div class="lightbox-nav">
+      <button class="lightbox-nav-btn" type="button" onclick="stepLightbox(-1)" aria-label="Предыдущее видео">←</button>
+      <span class="lightbox-counter" id="lightboxCounter">01 / 05</span>
+      <button class="lightbox-nav-btn" type="button" onclick="stepLightbox(1)" aria-label="Следующее видео">→</button>
+    </div>
     <button class="lightbox-close" onclick="closeLightbox()">Закрыть ✕</button>
     <video id="lightboxVideo" controls autoplay playsinline></video>
   </div>
@@ -1465,30 +1661,145 @@
     document.getElementById('roleBio').innerHTML = m.bio;
   }
 
-  // Reliable autoplay when videos scroll into view
+  // Reliable autoplay when videos scroll into view (viewport + carousel)
+  const videoTrack = document.getElementById('videoTrack');
+  const videoCards = Array.from(videoTrack.querySelectorAll('.video-card'));
+  const videoStages = Array.from(videoTrack.querySelectorAll('.video-stage'));
+  const videoSrcs = videoStages.map(s => s.dataset.videoSrc);
+  const videoCounter = document.getElementById('videoCounter');
+  const videoPrev = document.getElementById('videoPrev');
+  const videoNext = document.getElementById('videoNext');
+  const videoDots = document.getElementById('videoDots');
+  let activeVideoIdx = 0;
+  let lightboxIdx = 0;
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  // Build pagination dots
+  videoCards.forEach((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'video-dot' + (idx === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Видео ${idx + 1} из ${videoCards.length}`);
+    dot.addEventListener('click', () => scrollToVideo(idx));
+    videoDots.appendChild(dot);
+  });
+  const dotButtons = Array.from(videoDots.querySelectorAll('.video-dot'));
+
+  function getCardStep() {
+    if (videoCards.length < 2) return 300;
+    return videoCards[1].offsetLeft - videoCards[0].offsetLeft;
+  }
+
+  function updateCarouselUI() {
+    const step = getCardStep();
+    const maxScroll = Math.max(0, videoTrack.scrollWidth - videoTrack.clientWidth);
+    let idx = step > 0 ? Math.round(videoTrack.scrollLeft / step) : 0;
+    if (maxScroll > 0 && videoTrack.scrollLeft >= maxScroll - 8) {
+      idx = videoCards.length - 1;
+    }
+    idx = Math.max(0, Math.min(videoCards.length - 1, idx));
+    activeVideoIdx = idx;
+    videoCounter.textContent = `${pad2(idx + 1)} / ${pad2(videoCards.length)}`;
+    dotButtons.forEach((d, i) => d.classList.toggle('active', i === idx));
+    videoPrev.disabled = videoTrack.scrollLeft <= 4;
+    videoNext.disabled = videoTrack.scrollLeft >= maxScroll - 4;
+  }
+
+  function scrollToVideo(idx) {
+    const target = Math.max(0, Math.min(videoCards.length - 1, idx));
+    const card = videoCards[target];
+    if (!card) return;
+    const padLeft = parseFloat(getComputedStyle(videoTrack).paddingLeft) || 0;
+    videoTrack.scrollTo({ left: card.offsetLeft - padLeft, behavior: 'smooth' });
+  }
+
+  videoPrev.addEventListener('click', () => {
+    const step = getCardStep();
+    videoTrack.scrollBy({ left: -step, behavior: 'smooth' });
+  });
+  videoNext.addEventListener('click', () => {
+    const step = getCardStep();
+    videoTrack.scrollBy({ left: step, behavior: 'smooth' });
+  });
+
+  let scrollRaf = null;
+  videoTrack.addEventListener('scroll', () => {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = null;
+      updateCarouselUI();
+    });
+  }, { passive: true });
+  window.addEventListener('resize', updateCarouselUI);
+  updateCarouselUI();
+
+  // Desktop mouse drag-to-scroll (preserves touch swipe & click-to-open)
+  let isPointerDown = false;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let didDrag = false;
+  videoTrack.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    isPointerDown = true;
+    didDrag = false;
+    dragStartX = e.clientX;
+    dragStartScroll = videoTrack.scrollLeft;
+    videoTrack.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!isPointerDown) return;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 6) didDrag = true;
+    videoTrack.scrollLeft = dragStartScroll - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    videoTrack.classList.remove('is-dragging');
+    setTimeout(() => { didDrag = false; }, 0);
+  });
+
+  videoStages.forEach((stage, idx) => {
+    stage.addEventListener('click', () => {
+      if (didDrag) return;
+      openLightbox(idx);
+    });
+  });
+
   const videoIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       const v = e.target;
-      if (e.isIntersecting) {
+      if (e.isIntersecting && !document.getElementById('lightbox').classList.contains('open')) {
         v.muted = true;
         v.play().catch(() => {});
       } else {
         v.pause();
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.25 });
   document.querySelectorAll('.video-stage video').forEach(v => {
     v.muted = true;
     videoIO.observe(v);
   });
 
-  // Lightbox video player with sound
-  function openLightbox(src) {
+  // Lightbox video player with sound & prev/next navigation
+  function openLightbox(idxOrSrc) {
+    const idx = typeof idxOrSrc === 'number'
+      ? idxOrSrc
+      : Math.max(0, videoSrcs.indexOf(idxOrSrc));
+    lightboxIdx = idx;
     const lb = document.getElementById('lightbox');
     const vid = document.getElementById('lightboxVideo');
-    vid.src = src;
+    document.querySelectorAll('.video-stage video').forEach(v => v.pause());
+    vid.src = videoSrcs[lightboxIdx];
+    document.getElementById('lightboxCounter').textContent = `${pad2(lightboxIdx + 1)} / ${pad2(videoSrcs.length)}`;
     lb.classList.add('open');
     vid.play().catch(() => {});
+  }
+  function stepLightbox(delta) {
+    const nextIdx = (lightboxIdx + delta + videoSrcs.length) % videoSrcs.length;
+    openLightbox(nextIdx);
   }
   function closeLightbox() {
     const lb = document.getElementById('lightbox');
@@ -1496,8 +1807,20 @@
     lb.classList.remove('open');
     vid.pause();
     vid.removeAttribute('src');
+    document.querySelectorAll('.video-stage video').forEach(v => {
+      const r = v.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth) {
+        v.muted = true;
+        v.play().catch(() => {});
+      }
+    });
   }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    const lbOpen = document.getElementById('lightbox').classList.contains('open');
+    if (e.key === 'Escape' && lbOpen) closeLightbox();
+    if (e.key === 'ArrowRight' && lbOpen) stepLightbox(1);
+    if (e.key === 'ArrowLeft' && lbOpen) stepLightbox(-1);
+  });
 
   function toggleRow(head) {
     const row = head.parentElement;
