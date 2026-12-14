@@ -20,6 +20,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+  (function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115086456', 'ym');
+
+  ym(115086456, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 <style>
   :root {
     --bg: #FFFFFF;
@@ -1056,6 +1068,7 @@
 </style>
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/115086456" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
 <!-- DYNAMIC SVG GOOEY LIQUID-INK FILTERS -->
 <svg style="position: fixed; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
@@ -1677,36 +1690,13 @@
     setTimeout(nextDoodle, 110);
   });
 
-  // Analytics ready-to-activate (set ymId for Yandex Metrika or umamiId for Umami Cloud)
-  const ANALYTICS_CONFIG = {
-    ymId: null,     // e.g. 12345678
-    umamiId: null   // e.g. 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
-  };
-
-  (function initAnalytics() {
-    if (ANALYTICS_CONFIG.ymId) {
-      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
-      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
-      window.ym(ANALYTICS_CONFIG.ymId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
-    }
-    if (ANALYTICS_CONFIG.umamiId) {
-      const s = document.createElement('script');
-      s.defer = true;
-      s.src = 'https://cloud.umami.is/script.js';
-      s.dataset.websiteId = ANALYTICS_CONFIG.umamiId;
-      document.head.appendChild(s);
-    }
-  })();
+  // Yandex.Metrika custom goals tracking
+  const YM_ID = 115086456;
 
   function trackEvent(name, params) {
     try {
-      if (ANALYTICS_CONFIG.ymId && typeof window.ym === 'function') {
-        window.ym(ANALYTICS_CONFIG.ymId, 'reachGoal', name, params || {});
-      }
-      if (typeof window.umami === 'object' && typeof window.umami.track === 'function') {
-        window.umami.track(name, params || {});
+      if (typeof window.ym === 'function') {
+        window.ym(YM_ID, 'reachGoal', name, params || {});
       }
     } catch (_) {}
   }
