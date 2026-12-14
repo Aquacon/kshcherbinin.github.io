@@ -4,12 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Константин Щербинин</title>
-<meta name="description" content="Открыт к новым свершениям. Опыт, кейсы и работы.">
+<meta name="description" content="Молод, свеж и голоден до новых побед. Опыт, кейсы и AI-видео.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thekostya.ru/">
-<meta property="og:title" content="Константин Щербинин">
-<meta property="og:description" content="Открыт к новым свершениям. Опыт, кейсы и работы.">
-<meta property="og:image" content="https://thekostya.ru/assets/photo.jpg">
+<meta property="og:title" content="Константин Щербинин — Портфолио и резюме">
+<meta property="og:description" content="Молод, свеж и голоден до новых побед. Кейсы, AI-видео и интерактивный Telegram-бот.">
+<meta property="og:image" content="https://thekostya.ru/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Константин Щербинин — Портфолио и резюме">
+<meta name="twitter:description" content="Молод, свеж и голоден до новых побед. Кейсы, AI-видео и интерактивный Telegram-бот.">
+<meta name="twitter:image" content="https://thekostya.ru/assets/og-card.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3DFF'/%3E%3Crect x='7' y='19' width='6' height='6' fill='%23fff'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23fff'/%3E%3Crect x='19' y='7' width='6' height='6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -967,6 +973,24 @@
   }
   .pdf-chip:hover { background: var(--cobalt); border-color: var(--cobalt); transform: translateY(-1px); }
 
+  .contact-secondary { text-align: right; }
+  .contact-inline-link { color: var(--ink); text-decoration: none; transition: color 0.18s ease; }
+  .contact-inline-link:hover { color: var(--cobalt); }
+  .mini-copy-btn {
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+  }
+  .mini-copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .hint-arrow-mobile { display: none; }
+
   .footer-bottom {
     padding-top: 22px; display: flex; justify-content: space-between; align-items: center;
     font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-3);
@@ -994,9 +1018,27 @@
     }
     .hero-right-col { padding-left: 0; padding-top: 24px; }
     .section-label { position: static; }
-    .cv-row-head { grid-template-columns: 54px 1fr 24px; }
-    .cv-role { display: none; }
+    .hint-arrow-desktop { display: none; }
+    .hint-arrow-mobile { display: inline; }
+    .cv-row-head {
+      grid-template-columns: 54px 1fr 24px;
+      row-gap: 3px;
+      column-gap: 12px;
+      align-items: start;
+    }
+    .cv-year { grid-column: 1; grid-row: 1; padding-top: 3px; }
+    .cv-company { grid-column: 2; grid-row: 1; font-size: 18px; line-height: 1.22; }
+    .cv-role {
+      display: block;
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 13px;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+    .cv-plus { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
     .cv-body-inner { padding-left: 10px; }
+    .contact-secondary { text-align: left; }
     .wrap { padding: 0 20px; }
     .video-carousel-track {
       margin: 0 -20px;
@@ -1106,9 +1148,9 @@
           </p>
 
           <div class="hero-actions blur-in" style="--d: 0.44s;">
-            <a class="btn-ink" href="https://t.me/whatisresell" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+            <a class="btn-ink" href="https://t.me/whatisresell" target="_blank" rel="noopener" onclick="trackEvent('tg_click', { place: 'hero' })">Написать в Telegram ↗</a>
             <a class="btn-outline" href="#experience">Смотреть опыт ↓</a>
-            <a class="btn-outline" href="assets/Shcherbinin_KS_Resume.pdf" target="_blank">PDF-резюме ↗</a>
+            <a class="btn-outline" href="assets/Shcherbinin_KS_Resume.pdf" target="_blank" onclick="trackEvent('pdf_resume', { place: 'hero' })">PDF-резюме ↗</a>
           </div>
         </div>
       </div>
@@ -1126,7 +1168,7 @@
             <span class="ink-line">и кейсы</span>
           </h2>
           <p class="section-note blur-in">Кликай по любой строчке — внутри задачи, цифры и ссылки на результат.</p>
-          <div class="handwritten-note" style="margin-top: 14px;">← нажми, чтобы раскрыть</div>
+          <div class="handwritten-note" style="margin-top: 14px;"><span class="hint-arrow-desktop">←</span><span class="hint-arrow-mobile">↓</span> нажми, чтобы раскрыть</div>
         </div>
 
         <div class="cv-table">
@@ -1288,7 +1330,7 @@
               <!-- Video 1: FC NSU Pixel Promo -->
               <article class="video-card">
                 <div class="video-stage" data-video-src="assets/videos/fcnsu_web.mp4" data-video-idx="0">
-                  <video src="assets/videos/fcnsu_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <video src="assets/videos/fcnsu_web.mp4" poster="assets/videos/posters/fcnsu.jpg" autoplay muted loop playsinline preload="metadata"></video>
                   <span class="sound-pill">🔊 Развернуть</span>
                 </div>
                 <div class="video-caption">
@@ -1304,7 +1346,7 @@
               <!-- Video 2: Entered Book Flipbook -->
               <article class="video-card">
                 <div class="video-stage" data-video-src="assets/videos/entered_book_web.mp4" data-video-idx="1">
-                  <video src="assets/videos/entered_book_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <video src="assets/videos/entered_book_web.mp4" poster="assets/videos/posters/entered_book.jpg" autoplay muted loop playsinline preload="metadata"></video>
                   <span class="sound-pill">🔊 Развернуть</span>
                 </div>
                 <div class="video-caption">
@@ -1320,7 +1362,7 @@
               <!-- Video 3: Entered Service Promo -->
               <article class="video-card">
                 <div class="video-stage" data-video-src="assets/videos/entered_service_web.mp4" data-video-idx="2">
-                  <video src="assets/videos/entered_service_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <video src="assets/videos/entered_service_web.mp4" poster="assets/videos/posters/entered_service.jpg" autoplay muted loop playsinline preload="metadata"></video>
                   <span class="sound-pill">🔊 Развернуть</span>
                 </div>
                 <div class="video-caption">
@@ -1336,7 +1378,7 @@
               <!-- Video 4: Static Logo Animation -->
               <article class="video-card">
                 <div class="video-stage" data-video-src="assets/videos/logo_web.mp4" data-video-idx="3">
-                  <video src="assets/videos/logo_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <video src="assets/videos/logo_web.mp4" poster="assets/videos/posters/logo.jpg" autoplay muted loop playsinline preload="metadata"></video>
                   <span class="sound-pill">🔊 Развернуть</span>
                 </div>
                 <div class="video-caption">
@@ -1352,7 +1394,7 @@
               <!-- Video 5: Aston Martin -->
               <article class="video-card">
                 <div class="video-stage" data-video-src="assets/videos/aston_web.mp4" data-video-idx="4">
-                  <video src="assets/videos/aston_web.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                  <video src="assets/videos/aston_web.mp4" poster="assets/videos/posters/aston.jpg" autoplay muted loop playsinline preload="metadata"></video>
                   <span class="sound-pill">🔊 Развернуть</span>
                 </div>
                 <div class="video-caption">
@@ -1429,18 +1471,21 @@
       <div class="contact-row blur-in">
         <div>
           <div style="font-size: 13px; color: var(--ink-2); margin-bottom: 10px;">Написать напрямую (отвечаю быстро):</div>
-          <a class="big-contact-link" href="https://t.me/whatisresell" target="_blank" rel="noopener">t.me/whatisresell ↗</a>
+          <a class="big-contact-link" href="https://t.me/whatisresell" target="_blank" rel="noopener" onclick="trackEvent('tg_click', { place: 'footer' })">t.me/whatisresell ↗</a>
           <div class="pdf-strip">
-            <a class="pdf-chip" href="assets/Shcherbinin_KS_Resume.pdf" download="Резюме_ЩербининКС.pdf" target="_blank">Скачать резюме (PDF) ↓</a>
+            <a class="pdf-chip" href="assets/Shcherbinin_KS_Resume.pdf" download="Резюме_ЩербининКС.pdf" target="_blank" onclick="trackEvent('pdf_resume', { place: 'footer' })">Скачать резюме (PDF) ↓</a>
           </div>
         </div>
 
-        <div style="text-align: right;">
+        <div class="contact-secondary">
           <div style="font-size: 13px; color: var(--ink-2); margin-bottom: 6px;">Почта и телефон:</div>
           <div style="font-size: 15px; font-weight: 500;">
-            <a href="mailto:shcherninin@gmail.com" style="color: var(--ink); text-decoration: none;">shcherninin@gmail.com</a>
+            <a class="contact-inline-link" href="mailto:shcherninin@gmail.com">shcherninin@gmail.com</a>
           </div>
-          <div style="font-size: 14px; color: var(--ink-2); margin-top: 2px;">+7 (913) 796-20-52</div>
+          <div style="font-size: 14px; color: var(--ink-2); margin-top: 4px; display: inline-flex; align-items: center; gap: 8px;">
+            <a class="contact-inline-link" href="tel:+79137962052" style="color: var(--ink-2);" onclick="trackEvent('phone_click')">+7 (913) 796-20-52</a>
+            <button type="button" class="mini-copy-btn" onclick="copyContact('+79137962052', 'Телефон скопирован')">Copy</button>
+          </div>
         </div>
       </div>
 
@@ -1632,30 +1677,50 @@
     setTimeout(nextDoodle, 110);
   });
 
-  // Role Switcher
-  const modes = {
-    all: {
-      lines: ['Делаю AI-видео,', 'контент и продукты', '<span class="muted">с фокусом на результат.</span>'],
-      bio: 'Собрал SQL-дашборд в Dune на <strong>30 000+ просмотров</strong> (репост от проекта), запустил свой <strong>Telegram-бот + магазин</strong>, работал напрямую с фаундером стартапа и ускоряю задачи через <strong>Claude Code, Higgsfield и Google AI</strong>.'
-    },
-    marketing: {
-      lines: ['Снимаю Reels, AI-видео', 'и строю контент', '<span class="muted">под заявки и охваты.</span>'],
-      bio: 'Работаю с <strong>Higgsfield, Figma, Reels и соцсетями</strong> (FC NSU, Fruututu CIS & EU). Понимаю коммерческую воронку на опыте своего онлайн-магазина и умею делать виральные кейсы (<strong>30K+ просмотров в Dune</strong>).'
-    },
-    ai: {
-      lines: ['Билдю с ИИ,', 'ускоряю процессы', '<span class="muted">и снимаю рутину.</span>'],
-      bio: 'Прошёл <strong>Anthropic Academy</strong>, использую <strong>Claude Code и Google AI</strong> каждый день. Собрал свой Telegram-бот, работал напрямую с фаундером EdTech-стартапа Corca (EU/US) и управлял командой из 8 человек в MTS URENT.'
-    }
+  // Analytics ready-to-activate (set ymId for Yandex Metrika or umamiId for Umami Cloud)
+  const ANALYTICS_CONFIG = {
+    ymId: null,     // e.g. 12345678
+    umamiId: null   // e.g. 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
   };
 
-  function switchMode(key, btn) {
-    document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const m = modes[key];
-    const h = document.getElementById('roleHeadline');
-    h.innerHTML = m.lines.map(l => `<span class="ink-line">${l}</span>`).join('');
-    h.querySelectorAll('.ink-line').forEach((line, i) => animateInkLine(line, i * 110));
-    document.getElementById('roleBio').innerHTML = m.bio;
+  (function initAnalytics() {
+    if (ANALYTICS_CONFIG.ymId) {
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+      window.ym(ANALYTICS_CONFIG.ymId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+    }
+    if (ANALYTICS_CONFIG.umamiId) {
+      const s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://cloud.umami.is/script.js';
+      s.dataset.websiteId = ANALYTICS_CONFIG.umamiId;
+      document.head.appendChild(s);
+    }
+  })();
+
+  function trackEvent(name, params) {
+    try {
+      if (ANALYTICS_CONFIG.ymId && typeof window.ym === 'function') {
+        window.ym(ANALYTICS_CONFIG.ymId, 'reachGoal', name, params || {});
+      }
+      if (typeof window.umami === 'object' && typeof window.umami.track === 'function') {
+        window.umami.track(name, params || {});
+      }
+    } catch (_) {}
+  }
+
+  // Track first scroll to video showreel section
+  const videosSection = document.getElementById('videos');
+  if (videosSection) {
+    const videosSeenIO = new IntersectionObserver((entries, obs) => {
+      if (entries.some(e => e.isIntersecting)) {
+        trackEvent('videos_section_view');
+        obs.disconnect();
+      }
+    }, { threshold: 0.25 });
+    videosSeenIO.observe(videosSection);
   }
 
   // Reliable autoplay when videos scroll into view (viewport + carousel)
@@ -1793,6 +1858,7 @@
     document.getElementById('lightboxCounter').textContent = `${pad2(lightboxIdx + 1)} / ${pad2(videoSrcs.length)}`;
     lb.classList.add('open');
     vid.play().catch(() => {});
+    trackEvent('video_open', { video: videoSrcs[lightboxIdx] });
   }
   function stepLightbox(delta) {
     const nextIdx = (lightboxIdx + delta + videoSrcs.length) % videoSrcs.length;
@@ -1829,6 +1895,8 @@
     } else {
       row.classList.add('open');
       body.style.maxHeight = (body.scrollHeight + 80) + 'px';
+      const title = head.querySelector('.cv-company')?.textContent?.trim() || 'case';
+      trackEvent('case_open', { title });
     }
   }
 
@@ -1995,13 +2063,14 @@
     }
   };
 
-  function renderTgBot(screenKey) {
+  function renderTgBot(screenKey, fromUser) {
+    if (fromUser) trackEvent('bot_click', { screen: screenKey });
     const mount = document.getElementById('tgBotMount');
     const s = tgScreens[screenKey] || tgScreens.home;
     const kbHtml = s.rows.map(row => {
       const cls = row.length === 2 ? 'cols-2' : 'cols-1';
       return `<div class="tg-kb-row ${cls}">${row.map(b =>
-        `<button type="button" class="tg-key ${b.primary ? 'primary' : ''}" onclick="renderTgBot('${b.action}')">${b.label}</button>`
+        `<button type="button" class="tg-key ${b.primary ? 'primary' : ''}" onclick="renderTgBot('${b.action}', true)">${b.label}</button>`
       ).join('')}</div>`;
     }).join('');
 
@@ -2044,6 +2113,7 @@
   setInterval(updateClock, 1000);
 
   function copyContact(val, msg) {
+    trackEvent('contact_copy', { type: val.includes('@') ? 'email' : 'phone' });
     navigator.clipboard.writeText(val).then(() => {
       const t = document.getElementById('toast');
       t.textContent = msg;
